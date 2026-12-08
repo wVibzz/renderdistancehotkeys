@@ -9,7 +9,6 @@ import net.minecraft.client.input.KeyEvent;
 //? if <1.21.9
 //import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.vibzz.renderdistancehotkeys.Renderdistancehotkeys;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -39,7 +38,7 @@ public abstract class KeyboardHandlerMixin {
 		if (!cir.getReturnValueZ() && /*? >=1.21.11 {*/Renderdistancehotkeys.CYCLE_RENDER_DISTANCE.matches(event)/*?} else {*//*key == InputConstants.KEY_F*//*?}*/) {
 			OptionInstance<Integer> renderDistance = this.minecraft.options.renderDistance();
 			OptionInstance.IntRange range = (OptionInstance.IntRange) renderDistance.values();
-			renderDistance.set(Mth.clamp(renderDistance.get() + (/*? >=1.21.9 {*/event.hasShiftDown()/*?} else {*//*Screen.hasShiftDown()*//*?}*/ ? -1 : 1), range.minInclusive(), range.maxInclusive()));
+			renderDistance.set(Math.max(range.minInclusive(), Math.min(range.maxInclusive(), renderDistance.get() + (/*? >=1.21.9 {*/event.hasShiftDown()/*?} else {*//*Screen.hasShiftDown()*//*?}*/ ? -1 : 1))));
 			this.debugFeedbackComponent(Component.translatable("debug.cycle_renderdistance.message", renderDistance.get()));
 			cir.setReturnValue(true);
 		}
